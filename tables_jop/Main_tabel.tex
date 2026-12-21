@@ -1,0 +1,36 @@
+\begin{table}[!htbp]
+\centering
+\caption{Feedback advantage and subsequent issue attention}
+\label{tab:Main_tabel}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Main models} & \multicolumn{3}{c}{Election interactions} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & Likes & Comments & Shares & Likes & Comments & Shares \\
+\midrule
+Feedback advantage & 0.079*** & 0.103*** & 0.097*** & 0.081*** & 0.104*** & 0.099*** \\
+ & (0.007) & (0.009) & (0.010) & (0.007) & (0.009) & (0.010) \\
+Election period &  &  &  & -0.031 & -0.019 & 0.001 \\
+ &  &  &  & (0.016) & (0.014) & (0.013) \\
+Feedback advantage $\times$ election &  &  &  & -0.029** & -0.034* & -0.030 \\
+ &  &  &  & (0.010) & (0.015) & (0.019) \\
+Own recent topic attention & 4.385*** & 4.541*** & 4.659*** & 4.383*** & 4.540*** & 4.659*** \\
+ & (0.108) & (0.105) & (0.103) & (0.108) & (0.105) & (0.103) \\
+Wider issue salience & 3.346*** & 3.388*** & 3.469*** & 3.350*** & 3.391*** & 3.470*** \\
+ & (0.184) & (0.182) & (0.181) & (0.185) & (0.182) & (0.181) \\
+Politician fixed effects & Yes & Yes & Yes & Yes & Yes & Yes \\
+Topic fixed effects & Yes & Yes & Yes & Yes & Yes & Yes \\
+Politician-clustered SE & Yes & Yes & Yes & Yes & Yes & Yes \\
+Unique posts & 79,896 & 79,896 & 79,896 & 79,896 & 79,896 & 79,896 \\
+Post-topic observations & 1,198,440 & 1,198,440 & 1,198,440 & 1,198,440 & 1,198,440 & 1,198,440 \\
+Politicians & 112 & 112 & 112 & 112 & 112 & 112 \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\begin{minipage}{\linewidth}
+\footnotesize Logistic regression coefficients; politician-clustered standard errors in parentheses. Columns (1)--(3): pooled controlled models (A2); columns (4)--(6): election-interaction models (E2). All models include politician and topic fixed effects. * p$<$0.05, ** p$<$0.01, *** p$<$0.001.
+\end{minipage}
+\end{table}

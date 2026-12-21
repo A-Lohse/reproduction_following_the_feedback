@@ -1,0 +1,212 @@
+======================================================
+REPLICATION LOG
+Feedback-Aligned Issue Attention among Politicians on Social Media
+======================================================
+
+=== SOFTWARE ENVIRONMENT ===
+Linux x86_64
+Python 3.11.10
+numpy==2.1.3
+pandas==2.2.3
+pyarrow==18.0.0
+matplotlib==3.9.2
+R version 4.4.2 (2024-10-31) 
+data.table 1.18.6.1 
+fixest 0.14.2 
++ echo '=== 01: ANALYTICAL DATASET CONSTRUCTION ==='
+=== 01: ANALYTICAL DATASET CONSTRUCTION ===
++ python 01_prepare_stacked.py --posts data/posts.parquet --topics data/topic_prediction.csv --out reproduced/data/stacked_models.csv
+Reading post-level data: data/posts.parquet
+Reading classifier output: data/topic_prediction.csv
+After merging topic predictions: 150,662 posts
+Excluded 54,054 non-substantive posts immediately after merge; retained 96,608 substantive posts
+Politicians meeting the activity threshold: 112
+Eligible substantive posts BEFORE rolling-window exclusions: 81,016
+Date column dtype: datetime64[us]
+Creating conditional feedback advantage: likes_log
+Creating conditional feedback advantage: comments_log
+Creating conditional feedback advantage: shares_log
+Missing rows (other/own/feedback): 0/1120/1120; union removed: 1120
+Saved: reproduced/data/stacked_models.csv
+posts: 79896
+politicians: 112
+topic_rows: 1198440
+topic_presence_rate: 0.07871900136844565
+engaging_issue_rate: 0.37914872667801475
+feedback_col: likes_log
+feedback_types: likes, comments, shares
+election_posts: 3131
+outcome_sample: substantive_only
+period: all
+All Script 02 models use the same substantive-only stacked input rows.
++ cmp data/stacked_models.csv reproduced/data/stacked_models.csv
++ echo 'PASS: Analytical datasets are identical.'
+PASS: Analytical datasets are identical.
++ echo '=== 02: MODEL ESTIMATION AND BOOTSTRAP ==='
+=== 02: MODEL ESTIMATION AND BOOTSTRAP ===
++ Rscript 02_fit_stacked_parallel.R reproduced/data/stacked_models.csv reproduced/models_jop --threads=1 --bootstrap-workers=32 --bootstrap-reps=1000 --bootstrap-seed=20261123
+Reading reproduced/data/stacked_models.csv
+
+Fitting likes_A1: y ~ feedback_advantage_likes | politician_id + topic_id
+likes_A1: N=1198440, fit 1.8s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting likes_A2: y ~ feedback_advantage_likes + own_topic_share + other_topic_share |     politician_id + topic_id
+likes_A2: N=1198440, fit 2.4s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting likes_B1: y ~ engaging_issue_likes | politician_id + topic_id
+likes_B1: N=1198440, fit 1.5s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting likes_B2: y ~ engaging_issue_likes + own_topic_share + other_topic_share |     politician_id + topic_id
+likes_B2: N=1198440, fit 2.3s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting likes_E1: y ~ feedback_advantage_likes * election_period | politician_id +     topic_id
+likes_E1: N=1198440, fit 2.2s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting likes_E2: y ~ feedback_advantage_likes * election_period + own_topic_share +     other_topic_share | politician_id + topic_id
+likes_E2: N=1198440, fit 3.3s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting likes_T1: y ~ i(topic_id, feedback_advantage_likes) + own_topic_share +     other_topic_share | politician_id + topic_id
+likes_T1: N=1198440, fit 11.3s, 15 topic-specific effects
+
+Fitting comments_A1: y ~ feedback_advantage_comments | politician_id + topic_id
+comments_A1: N=1198440, fit 1.5s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting comments_A2: y ~ feedback_advantage_comments + own_topic_share + other_topic_share |     politician_id + topic_id
+comments_A2: N=1198440, fit 2.2s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting comments_B1: y ~ engaging_issue_comments | politician_id + topic_id
+comments_B1: N=1198440, fit 1.4s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting comments_B2: y ~ engaging_issue_comments + own_topic_share + other_topic_share |     politician_id + topic_id
+comments_B2: N=1198440, fit 2.3s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting comments_E1: y ~ feedback_advantage_comments * election_period | politician_id +     topic_id
+comments_E1: N=1198440, fit 2.2s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting comments_E2: y ~ feedback_advantage_comments * election_period + own_topic_share +     other_topic_share | politician_id + topic_id
+comments_E2: N=1198440, fit 3.1s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting comments_T1: y ~ i(topic_id, feedback_advantage_comments) + own_topic_share +     other_topic_share | politician_id + topic_id
+comments_T1: N=1198440, fit 11.2s, 15 topic-specific effects
+
+Fitting shares_A1: y ~ feedback_advantage_shares | politician_id + topic_id
+shares_A1: N=1198440, fit 1.5s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting shares_A2: y ~ feedback_advantage_shares + own_topic_share + other_topic_share |     politician_id + topic_id
+shares_A2: N=1198440, fit 2.2s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting shares_B1: y ~ engaging_issue_shares | politician_id + topic_id
+shares_B1: N=1198440, fit 1.4s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting shares_B2: y ~ engaging_issue_shares + own_topic_share + other_topic_share |     politician_id + topic_id
+shares_B2: N=1198440, fit 2.2s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting shares_E1: y ~ feedback_advantage_shares * election_period | politician_id +     topic_id
+shares_E1: N=1198440, fit 2.1s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting shares_E2: y ~ feedback_advantage_shares * election_period + own_topic_share +     other_topic_share | politician_id + topic_id
+shares_E2: N=1198440, fit 3.1s, counterfactual AMEs from fixest; bootstrap CIs added later if requested
+
+Fitting shares_T1: y ~ i(topic_id, feedback_advantage_shares) + own_topic_share +     other_topic_share | politician_id + topic_id
+shares_T1: N=1198440, fit 9.9s, 15 topic-specific effects
+\nBOOTSTRAP: 1000 politician-cluster resamples, 21 logistic refits per resample.
+The analytical sample and +1 SD increments are held fixed; within each resample election AMEs use identical reference observations with E set to 0/1.
+Parallel bootstrap: 32 independent workers, 1 fit thread(s) per worker; checkpoint batch size 32
+Bootstrap draw 32/1000 completed and saved (32 workers)
+Bootstrap draw 64/1000 completed and saved (32 workers)
+Bootstrap draw 96/1000 completed and saved (32 workers)
+Bootstrap draw 128/1000 completed and saved (32 workers)
+Bootstrap draw 160/1000 completed and saved (32 workers)
+Bootstrap draw 192/1000 completed and saved (32 workers)
+Bootstrap draw 224/1000 completed and saved (32 workers)
+Bootstrap draw 256/1000 completed and saved (32 workers)
+Bootstrap draw 288/1000 completed and saved (32 workers)
+Bootstrap draw 320/1000 completed and saved (32 workers)
+Bootstrap draw 352/1000 completed and saved (32 workers)
+Bootstrap draw 384/1000 completed and saved (32 workers)
+Bootstrap draw 416/1000 completed and saved (32 workers)
+Bootstrap draw 448/1000 completed and saved (32 workers)
+Bootstrap draw 480/1000 completed and saved (32 workers)
+Bootstrap draw 512/1000 completed and saved (32 workers)
+Bootstrap draw 544/1000 completed and saved (32 workers)
+Bootstrap draw 576/1000 completed and saved (32 workers)
+Bootstrap draw 608/1000 completed and saved (32 workers)
+Bootstrap draw 640/1000 completed and saved (32 workers)
+Bootstrap draw 672/1000 completed and saved (32 workers)
+Bootstrap draw 704/1000 completed and saved (32 workers)
+Bootstrap draw 736/1000 completed and saved (32 workers)
+Bootstrap draw 768/1000 completed and saved (32 workers)
+Bootstrap draw 800/1000 completed and saved (32 workers)
+Bootstrap draw 832/1000 completed and saved (32 workers)
+Bootstrap draw 864/1000 completed and saved (32 workers)
+Bootstrap draw 896/1000 completed and saved (32 workers)
+Bootstrap draw 928/1000 completed and saved (32 workers)
+Bootstrap draw 960/1000 completed and saved (32 workers)
+Bootstrap draw 992/1000 completed and saved (32 workers)
+Bootstrap draw 1000/1000 completed and saved (32 workers)
+Bootstrap intervals and E2 probability-scale tests added to CSVs
+
+Saved results to ./reproduced/models_jop
++ echo '=== 03: MAIN MANUSCRIPT FIGURES ==='
+=== 03: MAIN MANUSCRIPT FIGURES ===
++ python 03_plot_stacked_effects.py --results reproduced/models_jop --out reproduced/plots_jop
+Saved reproduced/plots_jop/stacked_feedback_alignment_composite.png
+Saved reproduced/plots_jop/stacked_election_marginal_effects.png
++ echo '=== 04: MAIN REGRESSION TABLE ==='
+=== 04: MAIN REGRESSION TABLE ===
++ python 04_make_stacked_tables.py --models reproduced/models_jop --out reproduced/tables_jop
+Saved reproduced/tables_jop/Main_tabel.tex
++ echo '=== 05: APPENDIX TABLES AND FIGURES ==='
+=== 05: APPENDIX TABLES AND FIGURES ===
++ python 05_create_appendix.py --models reproduced/models_jop --data reproduced/data/stacked_models.csv --posts data/posts.parquet --topics data/topic_prediction.csv --out reproduced/tables_jop --figures-out reproduced/plots_jop
+Wrote reproduced/plots_jop/topic_timeline_stacked.png
+                                                 stage  unique_posts  politicians
+Classified parliamentary posts (including non-topical)        150662          211
+             Posts with at least one substantive topic         96608          209
+         Posts from MPs meeting the activity threshold         81016          112
+      Posts retained with complete historical measures         79896          112
+Analytical sample: 79,896 unique posts, 94,340 topic labels
+Topic rows: 1,198,440; labels per post: 1.181
+Timeline: 85 months, 2011-01–2018-01
+Saved reproduced/tables_jop/appendix_logit_pooled.tex
+Saved reproduced/tables_jop/appendix_logit_topics.tex
+Saved reproduced/tables_jop/appendix_ame_pooled_bootstrap.tex
+Saved reproduced/tables_jop/appendix_ame_topics_bootstrap.tex
+Saved reproduced/tables_jop/appendix_alternative_logit.tex
+Saved reproduced/tables_jop/appendix_alternative_ame_bootstrap.tex
+Appendix tables written to reproduced/tables_jop, figures to reproduced/plots_jop
++ set +x
+
+=== VERIFICATION OF REPRODUCED RESULTS ===
+PASS: All 84,000 bootstrap estimates are present, finite and unique.
+PASS: All 1,000 bootstrap replications are complete.
+PASS: models_jop/stacked_average_comparisons.csv
+PASS: models_jop/stacked_bootstrap_draws.csv
+PASS: models_jop/stacked_coefficients.csv
+PASS: models_jop/stacked_diagnostics.csv
+PASS: models_jop/stacked_election_ame_differences.csv
+PASS: models_jop/stacked_election_interactions.csv
+PASS: models_jop/stacked_election_slopes.csv
+PASS: models_jop/stacked_standard_deviations.csv
+PASS: models_jop/stacked_topic_average_comparisons.csv
+PASS: models_jop/stacked_topic_effects.csv
+PASS: tables_jop/appendix_alternative_ame_bootstrap.tex
+PASS: tables_jop/appendix_alternative_logit.tex
+PASS: tables_jop/appendix_ame_pooled_bootstrap.tex
+PASS: tables_jop/appendix_ame_topics_bootstrap.tex
+PASS: tables_jop/appendix_logit_pooled.tex
+PASS: tables_jop/appendix_logit_topics.tex
+PASS: tables_jop/Main_tabel.tex
+PASS: tables_jop/sample_construction.tex
+PASS: tables_jop/topic_share.tex
+PASS: tables_jop/variable_standard_deviations.tex
+PASS: plots_jop/stacked_election_marginal_effects.png
+PASS: plots_jop/stacked_feedback_alignment_composite.png
+PASS: plots_jop/topic_timeline_stacked.png
+
+All reproduction checks passed.
+
+======================================================
+Elapsed time in seconds: 4817
+REPLICATION COMPLETED SUCCESSFULLY
+======================================================

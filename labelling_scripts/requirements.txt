@@ -1,0 +1,19 @@
+# Dependencies used in the topic classification scripts and notebooks.
+# Exact historical package versions are unavailable.
+# These dependencies are not required for the statistical replication.
+# This inventory does not guarantee compatibility with historical APIs.
+
+numpy
+pandas
+pyarrow
+torch
+transformers
+datasets
+evaluate
+scikit-learn
+tqdm
+jax
+accelerate
+jupyter
+matplotlib
+seaborn

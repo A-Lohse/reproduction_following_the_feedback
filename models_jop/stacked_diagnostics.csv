@@ -1,0 +1,22 @@
+feedback,model,formula,nobs,n_posts,n_politicians,AIC,BIC,logLik,fit_seconds
+likes,A1,y ~ feedback_advantage_likes | politician_id + topic_id,1198440,79896,112,601908.595971659,603432.155442825,-300827.297985829,1.925
+likes,A2,y ~ feedback_advantage_likes + own_topic_share + other_topic_share |     politician_id + topic_id,1198440,79896,112,558803.586421507,560351.138955211,-279272.793210754,2.501
+likes,B1,y ~ engaging_issue_likes | politician_id + topic_id,1198440,79896,112,601164.054241532,602687.613712698,-300455.027120766,1.52
+likes,B2,y ~ engaging_issue_likes + own_topic_share + other_topic_share |     politician_id + topic_id,1198440,79896,112,556561.306130176,558108.85866388,-278151.653065088,2.472
+likes,E1,y ~ feedback_advantage_likes * election_period | politician_id +     topic_id,1198440,79896,112,601858.971797088,603406.524330793,-300800.485898544,2.207
+likes,E2,y ~ feedback_advantage_likes * election_period + own_topic_share +     other_topic_share | politician_id + topic_id,1198440,79896,112,558792.564297059,560364.109893301,-279265.282148529,3.191
+likes,T1,"y ~ i(topic_id, feedback_advantage_likes) + own_topic_share +     other_topic_share | politician_id + topic_id",1198440,79896,112,557746.064319096,559461.568290567,-278730.032159548,11.424
+comments,A1,y ~ feedback_advantage_comments | politician_id + topic_id,1198440,79896,112,610603.619451457,612127.178922624,-305174.809725729,1.535
+comments,A2,y ~ feedback_advantage_comments + own_topic_share + other_topic_share |     politician_id + topic_id,1198440,79896,112,559147.912186871,560695.464720575,-279444.956093435,2.215
+comments,B1,y ~ engaging_issue_comments | politician_id + topic_id,1198440,79896,112,600097.763864111,601621.323335278,-299921.881932056,1.409
+comments,B2,y ~ engaging_issue_comments + own_topic_share + other_topic_share |     politician_id + topic_id,1198440,79896,112,556123.033602155,557670.586135859,-277932.516801077,2.34
+comments,E1,y ~ feedback_advantage_comments * election_period | politician_id +     topic_id,1198440,79896,112,610581.19788502,612128.750418725,-305161.59894251,2.236
+comments,E2,y ~ feedback_advantage_comments * election_period + own_topic_share +     other_topic_share | politician_id + topic_id,1198440,79896,112,559144.244075374,560715.789671616,-279441.122037687,3.139
+comments,T1,"y ~ i(topic_id, feedback_advantage_comments) + own_topic_share +     other_topic_share | politician_id + topic_id",1198440,79896,112,558161.784394777,559877.288366247,-278937.892197388,11.521
+shares,A1,y ~ feedback_advantage_shares | politician_id + topic_id,1198440,79896,112,619710.014141798,621233.573612964,-309728.007070899,1.50400000000001
+shares,A2,y ~ feedback_advantage_shares + own_topic_share + other_topic_share |     politician_id + topic_id,1198440,79896,112,559378.501199184,560926.053732889,-279560.250599592,2.23399999999999
+shares,B1,y ~ engaging_issue_shares | politician_id + topic_id,1198440,79896,112,600898.493402692,602422.052873858,-300322.246701346,1.42
+shares,B2,y ~ engaging_issue_shares + own_topic_share + other_topic_share |     politician_id + topic_id,1198440,79896,112,556013.120350566,557560.67288427,-277877.560175283,2.249
+shares,E1,y ~ feedback_advantage_shares * election_period | politician_id +     topic_id,1198440,79896,112,619685.077018644,621232.629552348,-309713.538509322,2.20999999999999
+shares,E2,y ~ feedback_advantage_shares * election_period + own_topic_share +     other_topic_share | politician_id + topic_id,1198440,79896,112,559376.604966922,560948.150563164,-279557.302483461,3.136
+shares,T1,"y ~ i(topic_id, feedback_advantage_shares) + own_topic_share +     other_topic_share | politician_id + topic_id",1198440,79896,112,558745.750720923,560461.254692393,-279229.875360461,10.095
